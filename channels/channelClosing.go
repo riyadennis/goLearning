@@ -1,9 +1,10 @@
-package main
+package channels
 
 import "fmt"
-//once all the processing is done and information is put to the channel we can close it
+
+// once all the processing is done and information is put to the channel we can close it
 // still we cab iterate through the channel in the reciever even if the channel is closed
-func main() {
+func ExecuteJobs() {
 	jobs := make(chan string, 5)
 	done := make(chan bool, 1)
 
