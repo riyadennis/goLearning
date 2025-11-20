@@ -1,11 +1,11 @@
-package main
+package channels
 
 import (
-	"time"
 	"fmt"
+	"time"
 )
 
-func main() {
+func Timeout() {
 	c1 := make(chan string, 1)
 	go func() {
 		time.Sleep(time.Second * 1)
@@ -38,7 +38,7 @@ func main() {
 	messages := make(chan string, 1)
 
 	messages <- "Good Morning"
-	signal <-"hello"
+	signal <- "hello"
 	select {
 	case message := <-messages:
 		fmt.Printf("Message recieved %s\n", message)
@@ -46,8 +46,9 @@ func main() {
 		fmt.Println("Nothing happend")
 	}
 
-	select{
-	case s :=<-signal:fmt.Printf("Signal recived %s \n ", s)
+	select {
+	case s := <-signal:
+		fmt.Printf("Signal recived %s \n ", s)
 	default:
 		fmt.Println("No signal recieved")
 	}
