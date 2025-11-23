@@ -1,9 +1,14 @@
-package channels
+package main
 
 import (
 	"fmt"
 	"time"
 )
+
+func main() {
+	done := make(chan bool)
+	PrintInLoop(100, done)
+}
 
 //done with a channel that can hold a bool
 // once all the processing is done pass a true value into that channel
