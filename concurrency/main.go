@@ -3,6 +3,10 @@ package main
 import (
 	"fmt"
 	"math/rand"
+	"os"
+	"runtime"
+	"runtime/pprof"
+	"time"
 )
 
 type Message struct {
@@ -11,8 +15,24 @@ type Message struct {
 }
 
 func main() {
+	file, err := os.Create("memory_profile.prof")
+	if err != nil {
+		panic("failed to create profile file")
+	}
+
+	start := time.Now()
+	results := Google("test")
+	fmt.Println(results)
+	fmt.Println(time.Since(start))
+
 	quit := make(chan string)
 	c := fanIn(boring("Ann", quit), boring("joe", quit))
+
+	err = pprof.WriteHeapProfile(file)
+	if err != nil {
+		panic("failed to profile heap")
+	}
+
 	for {
 		select {
 		case msg := <-c:
@@ -20,8 +40,12 @@ func main() {
 		case <-quit:
 			quit <- "see you!"
 			return
+		default:
+			//Run GC to get accurate heap snapshot
+			runtime.GC()
 		}
 	}
+
 }
 
 func fanIn(input1, input2 <-chan Message) <-chan Message {
